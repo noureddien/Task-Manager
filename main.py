@@ -71,14 +71,33 @@ def delete_task():
         save_tasks(filtered_tasks)
         print("Task deleted successfully.")
 
+# Update an existing task
+def update_task():
+    view_tasks()
+    tasks = load_tasks()
+    try:
+        task_id = int(input("\nEnter task ID to update: "))
+    except ValueError:
+        print("Invalid ID.")
+        return
+    
+    for t in tasks:
+        if t["id"] == task_id:
+            new_title = input("Enter new title (leave blank to keep current): ").strip()
+            if new_title:
+                t["title"] = new_title
+                save_tasks(tasks)
+                print("Task updated successfully.")
+            return
+    print("Task ID not found.")
+
 def main():
     while True:
         print("\n=== Task Manager ===")
         print("1. Add New Task")
         print("2. View All Tasks")
         print("3. Delete Task")
-        print("4. Exit")
-        
+        print("4. Update Task")
         choice = input("Choose an option (1-4): ").strip()
         if choice == "1":
             add_task()
@@ -86,5 +105,7 @@ def main():
             view_tasks()
         elif choice == "3":
             delete_task()
+        elif choice == "4":
+            update_task()
 if __name__ == "__main__":
     main()
