@@ -2,6 +2,13 @@
 import json
 import os
 
+# Color coding
+RESET = "\033[0m"
+GREEN = "\033[92m"
+RED = "\033[91m"
+BLUE = "\033[94m"
+YELLOW = "\033[93m"
+
 # File path 
 DB_FILE = os.path.join("data", "tasks.json")
 
@@ -31,18 +38,18 @@ def save_tasks(tasks):
 # Add new tasks
 def add_task():
     tasks = load_tasks()
-    print("\n--- Add Multiple Tasks ---")
-    print("Enter a task title and press Enter. When you are finished, type 'over'.")
+    print(f"{YELLOW}\n--- Add Multiple Tasks ---{RESET}")
+    print(f"{YELLOW}Enter a task title and press Enter. When you are done, type 'over'.{RESET}")
     
     tasks_added = 0
     while True:
-        title = input("\nEnter task title (or 'over' to finish): ").strip()
+        title = input(f"{YELLOW}\nEnter task title (or {RESET}{RED}'over'{RESET}{YELLOW} to stop): {RESET}").strip()
         
         if title.lower() == 'over': # Exit loop
             break
             
         if not title:
-            print("Error: Task title cannot be empty.")
+            print(f"{RED}Error: Task title cannot be empty.{RESET}")
             continue
 
         task_id = max([t["id"] for t in tasks], default=0) + 1 # Increase the last task ID by 1
@@ -54,26 +61,25 @@ def add_task():
         }
         tasks.append(new_task)
         tasks_added += 1
-        print(f"-> Added: '{title}' (ID: {task_id})")
+        print(f"{GREEN}-> Added: '{title}' (ID: {task_id}){RESET}")
 
-    # Save all tasks at once after exiting the loop
-    if tasks_added > 0:
+    if tasks_added > 0:                                         # Save all tasks
         save_tasks(tasks)
-        print(f"\nSuccessfully saved {tasks_added} new task(s).")
+        print(f"{GREEN}\nSuccessfully saved {tasks_added} new task(s).{RESET}")
     else:
-        print("\nNo tasks were added.")
+        print(f"{YELLOW}\nNo tasks were added.{RESET}")
 
 # View all tasks
 def view_tasks():
     tasks = load_tasks()
     if not tasks:
-        print("\nNo tasks found.")
+        print(f"{RED}\nNo tasks found.{RESET}")
         return
     
-    print("\n--- Task List ---")
+    print(f"{GREEN}\n--- Task List ---{RESET}")
     for t in tasks:
-        status = "✓ Done" if t["done"] else "✗ Pending"
-        print(f"[{t['id']}] {t['title']} - {status}")
+        status = f" 🟢 {GREEN}Done{RESET}" if t["done"] else f" 🟡{YELLOW} Pending{RESET}"
+        print(f"{BLUE}[{t['id']}] {t['title']} - {status}{RESET}")
     print("-----------------")
 
 # Delete a task
@@ -81,67 +87,69 @@ def delete_task():
     view_tasks()
     tasks = load_tasks()
     try:
-        task_id = int(input("\nEnter task ID to delete: "))
+        task_id = int(input(f"{YELLOW}\nEnter task ID to delete: {RESET}"))
     except ValueError:
-        print("Invalid ID.")
+        print(f"{RED}Invalid ID.{RESET}")
         return
     
     filtered_tasks = [t for t in tasks if t["id"] != task_id]
     if len(filtered_tasks) == len(tasks):
-        print("Task ID not found.")
+        print(f"{RED}Task ID not found.{RESET}")
     else:
         save_tasks(filtered_tasks)
-        print("Task deleted successfully.")
+        print(f"{RED}Task deleted successfully.{RESET}")
 
 # Update an existing task
 def update_task():
     view_tasks()
     tasks = load_tasks()
     try:
-        task_id = int(input("\nEnter task ID to update: "))
+        task_id = int(input(f"{YELLOW}\nEnter task ID to update: {RESET}"))
     except ValueError:
-        print("Invalid ID.")
+        print(f"{RED}Invalid ID.{RESET}")
         return
     
     for t in tasks:
         if t["id"] == task_id:
-            new_title = input("Enter new title (leave blank to keep current): ").strip()
+            new_title = input(f"{YELLOW}Enter new title (leave blank to keep current): {RESET}").strip()
             if new_title:
                 t["title"] = new_title
                 save_tasks(tasks)
-                print("Task updated successfully.")
+                print(f"{GREEN}Task updated successfully.{RESET}")
             return
-    print("Task ID not found.")
+    print(f"{RED}Task ID not found.{RESET}")
     
 # Mark a task as done
 def mark_done():
     view_tasks()
     tasks = load_tasks()
     try:
-        task_id = int(input("\nEnter task ID to mark as done: "))
+        task_id = int(input(f"{YELLOW}\nEnter task ID to mark as done: {RESET}"))
     except ValueError:
-        print("Invalid ID.")
+        print(f"{RED}Invalid ID.{RESET}")
         return
     
     for t in tasks:
         if t["id"] == task_id:
             t["done"] = True
             save_tasks(tasks)
-            print(f"Task {task_id} marked as done.")
+            print(f"{GREEN}Task {task_id} marked as done.{RESET}")
             return
-    print("Task ID not found.")
-
+    print(f"{RED}Task ID not found.{RESET}")
 
 # Switch case for options and program layout
 def main():
     while True:
-        print("\n=== Task Manager ===")
-        print("1. Add New Tasks")
+        print(f"{GREEN}\n=== Task Manager === {RESET}")
+        print(f"{BLUE}1. Add New Tasks")
         print("2. View All Tasks")
         print("3. Delete Task")
         print("4. Update Task")
         print("5. Mark Task as Done")
-        choice = input("Choose an option (1-5): ").strip()
+        print(f"6. Exit{RESET}")
+
+        choice = input(f"{YELLOW}Choose an option (1-6): {RESET}").strip()
+
         if choice == "1":
             add_task()
         elif choice == "2":
@@ -157,5 +165,6 @@ def main():
             break
         else:
             print("Invalid option. Please try again.")
+
 if __name__ == "__main__":
     main()

@@ -2,12 +2,7 @@
     {
         "id": 1,
         "title": "Study german",
-        "done": false
-    },
-    {
-        "id": 3,
-        "title": "clean teeth",
-        "done": false
+        "done": true
     },
     {
         "id": 5,
@@ -21,7 +16,17 @@
     },
     {
         "id": 7,
-        "title": "eat",
+        "title": "add more features",
         "done": false
+    },
+    {
+        "id": 8,
+        "title": "test new stuff",
+        "done": false
+    },
+    {
+        "id": 9,
+        "title": "Its gone?",
+        "done": true
     }
 ]
