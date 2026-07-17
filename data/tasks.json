@@ -1,32 +1,32 @@
 [
     {
         "id": 1,
-        "title": "Study german",
+        "title": "Study German",
         "done": true
     },
     {
         "id": 5,
-        "title": "study english",
+        "title": "Study English",
         "done": false
     },
     {
         "id": 6,
-        "title": "text friendss",
+        "title": "Text Friends",
         "done": true
     },
     {
         "id": 7,
-        "title": "add more features",
+        "title": "Add more features",
         "done": false
     },
     {
         "id": 8,
         "title": "test new stuff",
-        "done": false
+        "done": true
     },
     {
         "id": 9,
-        "title": "Its gone?",
+        "title": "Merge branches",
         "done": true
     }
 ]

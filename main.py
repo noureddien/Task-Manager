@@ -1,4 +1,3 @@
-#add more features: 1- Add multiple tasks at once, 2- Search tasks, 3- Sort tasks by title (alphabetically) or by status 4- Work on GUI?, 5- Do the git thing, 6- push to github repo, think of more feautures
 import json
 import os
 
@@ -21,6 +20,7 @@ def initialize_db():
 
             json.dump([], f)
 
+
 # Load tasks from the JSON file
 def load_tasks():
     initialize_db()
@@ -30,22 +30,24 @@ def load_tasks():
     except json.JSONDecodeError:
         return []
     
+
 # Save task to the JSON file
 def save_tasks(tasks):
     with open(DB_FILE, "w") as f:
         json.dump(tasks, f, indent=4)
 
+
 # Add new tasks
 def add_task():
     tasks = load_tasks()
     print(f"{YELLOW}\n--- Add Multiple Tasks ---{RESET}")
-    print(f"{YELLOW}Enter a task title and press Enter. When you are done, type 'over'.{RESET}")
+    print(f"{YELLOW}Enter a task title and press Enter. When you are done, type {RESET}{RED}'q'{RESET}{YELLOW}.{RESET}")
     
     tasks_added = 0
     while True:
-        title = input(f"{YELLOW}\nEnter task title (or {RESET}{RED}'over'{RESET}{YELLOW} to stop): {RESET}").strip()
+        title = input(f"{YELLOW}\nEnter task title (or {RESET}{RED}'q'{RESET}{YELLOW} to stop): {RESET}").strip()
         
-        if title.lower() == 'over': # Exit loop
+        if title.lower() == 'q': 
             break
             
         if not title:
@@ -78,16 +80,23 @@ def view_tasks():
     
     print(f"{GREEN}\n--- Task List ---{RESET}")
     for t in tasks:
-        status = f" 🟢 {GREEN}Done{RESET}" if t["done"] else f" 🟡{YELLOW} Pending{RESET}"
+        status = f" 🟢 {GREEN}Done{RESET}" if t["done"] else f" 🟡{YELLOW} Pending{RESET}"              # List tasks and add their status at the end
         print(f"{BLUE}[{t['id']}] {t['title']} - {status}{RESET}")
     print("-----------------")
+
 
 # Delete a task
 def delete_task():
     view_tasks()
     tasks = load_tasks()
+    
+    user_input = input(f"{YELLOW}\nEnter task ID to delete {RESET}{RED}(or type {RESET}{YELLOW}'q'{RESET}{RED} to cancel){RESET}{YELLOW}: {RESET}").strip()
+    if user_input.lower() == 'q':
+        print(f"{RED}Operation cancelled.{RESET}")
+        return
+
     try:
-        task_id = int(input(f"{YELLOW}\nEnter task ID to delete: {RESET}"))
+        task_id = int(user_input)
     except ValueError:
         print(f"{RED}Invalid ID.{RESET}")
         return
@@ -99,12 +108,19 @@ def delete_task():
         save_tasks(filtered_tasks)
         print(f"{RED}Task deleted successfully.{RESET}")
 
+
 # Update an existing task
 def update_task():
     view_tasks()
     tasks = load_tasks()
+    
+    user_input = input(f"{YELLOW}\nEnter task ID to update {RESET}{RED}(or type {RESET}{YELLOW}'q'{RESET}{RED} to cancel){RESET}{YELLOW}: {RESET}").strip()
+    if user_input.lower() == 'q':
+        print(f"{YELLOW}Operation cancelled.{RESET}")
+        return
+
     try:
-        task_id = int(input(f"{YELLOW}\nEnter task ID to update: {RESET}"))
+        task_id = int(user_input)
     except ValueError:
         print(f"{RED}Invalid ID.{RESET}")
         return
@@ -119,12 +135,19 @@ def update_task():
             return
     print(f"{RED}Task ID not found.{RESET}")
     
+
 # Mark a task as done
 def mark_done():
     view_tasks()
     tasks = load_tasks()
+    
+    user_input = input(f"{YELLOW}\nEnter task ID to mark as done {RESET}{RED}(or type {RESET}{YELLOW}'q'{RESET}{RED} to cancel){RESET}{YELLOW}: {RESET}").strip()
+    if user_input.lower() == 'q':
+        print(f"{YELLOW}Operation cancelled.{RESET}")
+        return
+
     try:
-        task_id = int(input(f"{YELLOW}\nEnter task ID to mark as done: {RESET}"))
+        task_id = int(user_input)
     except ValueError:
         print(f"{RED}Invalid ID.{RESET}")
         return
@@ -136,6 +159,7 @@ def mark_done():
             print(f"{GREEN}Task {task_id} marked as done.{RESET}")
             return
     print(f"{RED}Task ID not found.{RESET}")
+
 
 # Switch case for options and program layout
 def main():
